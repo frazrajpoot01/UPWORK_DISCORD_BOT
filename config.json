@@ -1,0 +1,21 @@
+{
+   "tracked_urls": [
+      {
+         "url": "https://www.upwork.com/nx/search/jobs/?q=python%20developer&sort=recency",
+         "channel_id": 111111111111111111,
+         "label": "Python-Jobs"
+      },
+      {
+         "url": "https://www.upwork.com/nx/search/jobs/?q=web%20developer&sort=recency",
+         "channel_id": 222222222222222222,
+         "label": "Web-Jobs"
+      },
+      {
+         "url": "https://www.upwork.com/nx/search/jobs/?q=ai&sort=recency",
+         "channel_id": 333333333333333333,
+         "label": "AI-Jobs"
+      }
+   ],
+   "fetch_interval": 10,
+   "token_refresh_hours": 11
+}
