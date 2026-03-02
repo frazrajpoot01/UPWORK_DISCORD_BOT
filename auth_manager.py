@@ -1,7 +1,8 @@
 import os
 import time
 import logging
-import json  # <-- NEW: Added json import
+import json
+from datetime import datetime
 from seleniumbase import Driver
 
 logger = logging.getLogger(__name__)
@@ -68,17 +69,17 @@ class AuthManager:
             credentials = {
                 "cookies": formatted_cookies,
                 "local_storage": local_storage,
-                "user_agent": user_agent
+                "user_agent": user_agent,
+                "timestamp": datetime.now().isoformat() # Save the exact creation time
             }
 
-            # --- NEW: Automatically save to tokens.json ---
+            # Automatically save to tokens.json
             try:
                 with open("tokens.json", "w", encoding="utf-8") as f:
                     json.dump(credentials, f, indent=4)
                 logger.info("Successfully saved credentials to tokens.json")
             except Exception as file_err:
                 logger.error(f"Failed to save tokens.json: {file_err}")
-            # ----------------------------------------------
 
             return credentials
 
