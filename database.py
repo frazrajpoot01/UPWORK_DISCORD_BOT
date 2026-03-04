@@ -38,12 +38,14 @@ class DatabaseManager:
                 logger.info("Database initialized successfully with new separate-column schema.")
         except Exception as e:
             logger.error(f"Database initialization error: {e}")
-
+       #--------------------------------Check deduplication------------
     def is_new_job(self, job_id, keyword):
         """Checks if a job has already been seen for a specific keyword."""
         try:
             with self._get_connection() as conn:
                 cursor = conn.cursor()
+
+                #----------------------Check the job id if exist already
                 cursor.execute(
                     "SELECT 1 FROM seen_jobs WHERE job_id = ? AND keyword = ?", 
                     (job_id, keyword)

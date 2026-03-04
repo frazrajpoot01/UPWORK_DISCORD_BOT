@@ -1,0 +1,182 @@
+[
+    {
+        "timestamp": "2026-03-03 18:19:44",
+        "event": "LOAD_SAVED",
+        "message": "Loaded valid tokens from memory. Skipping browser."
+    },
+    {
+        "timestamp": "2026-03-03 18:28:47",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-03 18:28:47",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-03 18:29:18",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-03 18:59:01",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-03 18:59:01",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-03 18:59:29",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-03 19:05:03",
+        "event": "LOAD_SAVED",
+        "message": "Loaded valid tokens from memory. Skipping browser."
+    },
+    {
+        "timestamp": "2026-03-04 17:49:33",
+        "event": "TOKENS_EXPIRED",
+        "message": "Saved tokens passed 11-hour mark. Refresh required."
+    },
+    {
+        "timestamp": "2026-03-04 17:49:33",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 17:50:04",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 18:19:49",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 18:19:49",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 18:20:17",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 18:50:01",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 18:50:01",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 18:50:28",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 19:20:15",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on details fetch. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 19:20:15",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 19:20:42",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (46 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 19:50:27",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 19:50:27",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 19:50:54",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 20:20:40",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 20:20:40",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 20:21:07",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 20:50:52",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 20:50:52",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 20:51:19",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 21:21:05",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 21:21:05",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 21:21:34",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 21:51:21",
+        "event": "REACTIVE_REFRESH",
+        "message": "Upwork threw a 403 error on search. Forced a browser refresh."
+    },
+    {
+        "timestamp": "2026-03-04 21:51:21",
+        "event": "BROWSER_START",
+        "message": "Launching Stealth Headless Browser to fetch new tokens."
+    },
+    {
+        "timestamp": "2026-03-04 21:51:48",
+        "event": "TOKENS_SAVED",
+        "message": "Fresh tokens generated and saved. (45 cookies)"
+    },
+    {
+        "timestamp": "2026-03-04 22:03:53",
+        "event": "LOAD_SAVED",
+        "message": "Loaded valid tokens from memory. Skipping browser."
+    }
+]

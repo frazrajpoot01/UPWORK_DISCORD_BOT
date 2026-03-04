@@ -5,6 +5,9 @@ import logging
 from datetime import datetime, timedelta
 from auth_manager import AuthManager
 
+# Import the new logging function
+from history_logger import log_token_event
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -59,9 +62,15 @@ class UpworkScraper:
                 # Sync the stopwatch to the saved time
                 self.token_timestamp = saved_time
                 logger.info("✅ Loaded VALID tokens from tokens.json. Skipping browser launch.")
+                
+                # LOG EVENT
+                log_token_event("LOAD_SAVED", "Loaded valid tokens from memory. Skipping browser.")
                 return True
             else:
                 logger.info("⚠️ Saved tokens are older than 11 hours. Need fresh ones.")
+                
+                # LOG EVENT
+                log_token_event("TOKENS_EXPIRED", "Saved tokens passed 11-hour mark. Refresh required.")
                 return False
                 
         except Exception as e:
@@ -105,8 +114,11 @@ class UpworkScraper:
     def fetch_jobs(self, search_query: str) -> dict:
         # Proactively check the timer before making the request
         if self.should_refresh():
-            logger.info("Token lifetime reached (11 hours) or missing. Proactively refreshing...")
-            self.refresh_session()
+            log_token_event("PROACTIVE_REFRESH", "11-hour timer hit before fetching jobs. Triggering forced refresh.")
+            
+            # FIXED: explicitly force the browser and safely abort if the browser gets blocked
+            if not self.refresh_session(force_browser=True):
+                return None 
 
         graphql_payload = {
             'query': '''
@@ -143,8 +155,15 @@ class UpworkScraper:
             response = self.session.post(url, json=graphql_payload, timeout=15)
             
             # Reactive check: FORCE the browser launch if we hit a 401/403
-            if response.status_code in [401, 403] and self.refresh_session(force_browser=True):
-                response = self.session.post(url, json=graphql_payload, timeout=15)
+            if response.status_code in [401, 403]:
+                log_token_event("REACTIVE_REFRESH", f"Upwork threw a {response.status_code} error on search. Forced a browser refresh.")
+                
+                # FIXED: Ensure we abort the attempt if the reactive refresh fails
+                if self.refresh_session(force_browser=True):
+                    response = self.session.post(url, json=graphql_payload, timeout=15)
+                else:
+                    return None
+                    
             return response.json()
         except Exception as e:
             logger.error(f"Search error: {e}")
@@ -152,7 +171,11 @@ class UpworkScraper:
 
     def fetch_job_details(self, ciphertext: str) -> dict:
         if self.should_refresh():
-            self.refresh_session()
+            log_token_event("PROACTIVE_REFRESH", "11-hour timer hit before fetching details. Triggering forced refresh.")
+            
+            # FIXED: explicitly force the browser and safely abort if the browser gets blocked
+            if not self.refresh_session(force_browser=True):
+                return None
             
         graphql_payload = {
             'query': '''
@@ -177,8 +200,14 @@ class UpworkScraper:
             response = self.session.post(url, json=graphql_payload, headers=headers, timeout=15)
             
             # Reactive check for details as well
-            if response.status_code in [401, 403] and self.refresh_session(force_browser=True):
-                response = self.session.post(url, json=graphql_payload, headers=headers, timeout=15)
+            if response.status_code in [401, 403]:
+                log_token_event("REACTIVE_REFRESH", f"Upwork threw a {response.status_code} error on details fetch. Forced a browser refresh.")
+                
+                # FIXED: Ensure we abort the attempt if the reactive refresh fails
+                if self.refresh_session(force_browser=True):
+                    response = self.session.post(url, json=graphql_payload, headers=headers, timeout=15)
+                else:
+                    return None
                 
             return response.json()
         except Exception as e:

@@ -5,6 +5,9 @@ import json
 from datetime import datetime
 from seleniumbase import Driver
 
+# Import the new logging function
+from history_logger import log_token_event
+
 logger = logging.getLogger(__name__)
 
 class AuthManager:
@@ -16,6 +19,7 @@ class AuthManager:
 
     def get_fresh_credentials(self) -> dict:
         logger.info("Launching Stealth Headless Browser...")
+        log_token_event("BROWSER_START", "Launching Stealth Headless Browser to fetch new tokens.")
         
         # Use headless2=True for the modern 'New Headless' mode
         # uc=True enables Undetected Mode (anti-bot bypass)
@@ -47,6 +51,7 @@ class AuthManager:
             # Check for Access Denied
             if "Access Denied" in driver.page_source:
                 logger.error("Bypass failed. Try running once with headless2=False.")
+                log_token_event("BYPASS_FAILED", "Cloudflare blocked the headless browser.")
                 return None
 
             # 1. Extract Cookies
@@ -78,13 +83,16 @@ class AuthManager:
                 with open("tokens.json", "w", encoding="utf-8") as f:
                     json.dump(credentials, f, indent=4)
                 logger.info("Successfully saved credentials to tokens.json")
+                log_token_event("TOKENS_SAVED", f"Fresh tokens generated and saved. ({len(formatted_cookies)} cookies)")
             except Exception as file_err:
                 logger.error(f"Failed to save tokens.json: {file_err}")
+                log_token_event("FILE_ERROR", f"Failed to save tokens.json: {file_err}")
 
             return credentials
 
         except Exception as e:
             logger.error(f"AuthManager error: {e}")
+            log_token_event("AUTH_ERROR", f"An unexpected error occurred: {e}")
             return None
             
         finally:
